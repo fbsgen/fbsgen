@@ -105,6 +105,15 @@ public class MessageField extends Field<Message>
     }
     
     @Override
+    public java.lang.String getFlatType()
+    {
+        return owner.getProto() == message.getProto() || owner.getProto().getPackageName().equals(
+                message.getProto().getPackageName()) ? message.getCppRelativeName() : new StringBuilder()
+                        .append(message.getProto().getPackageName().replaceAll("\\.", "::"))
+                        .append("::").append(message.getCppRelativeName()).toString();
+    }
+    
+    @Override
     protected void resolvePbType()
     {
         

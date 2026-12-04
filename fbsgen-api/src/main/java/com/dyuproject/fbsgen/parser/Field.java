@@ -406,6 +406,11 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
     
     protected abstract void resolvePbType();
     
+    public java.lang.String getFlatType()
+    {
+        return getFbsType();
+    }
+    
     public java.lang.String getInitialValueAsString()
     {
         return "null";
