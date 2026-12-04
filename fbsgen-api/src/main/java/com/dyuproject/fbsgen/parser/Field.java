@@ -25,6 +25,7 @@ import java.util.LinkedHashMap;
  */
 public abstract class Field<T> extends AnnotationContainer implements Comparable<Field<?>>, HasOptions
 {
+    static final boolean CHECK_INT_OPTION_SIGNED = Boolean.parseBoolean(System.getProperty("fbsgen.check_int_option_signed", "true"));
     
     public enum Modifier
     {
@@ -631,7 +632,9 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
         @Override
         protected void resolvePbType()
         {
-            if (Boolean.TRUE.equals(getO().get("varint")))
+            if (!CHECK_INT_OPTION_SIGNED)
+                pbType = Boolean.TRUE.equals(getO().get("varint")) ? PbType.INT32 : PbType.SFIXED32;
+            else if (Boolean.TRUE.equals(getO().get("varint")))
                 pbType = Boolean.TRUE.equals(getO().get("signed")) ? PbType.SINT32 : PbType.INT32;
             else
                 pbType = Boolean.TRUE.equals(getO().get("signed")) ? PbType.SFIXED32 : PbType.FIXED32;
@@ -695,7 +698,9 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
         @Override
         protected void resolvePbType()
         {
-            if (Boolean.TRUE.equals(getO().get("varint")))
+            if (!CHECK_INT_OPTION_SIGNED)
+                pbType = Boolean.TRUE.equals(getO().get("varint")) ? PbType.INT64 : PbType.SFIXED64;
+            else if (Boolean.TRUE.equals(getO().get("varint")))
                 pbType = Boolean.TRUE.equals(getO().get("signed")) ? PbType.SINT64 : PbType.INT64;
             else
                 pbType = Boolean.TRUE.equals(getO().get("signed")) ? PbType.SFIXED64 : PbType.FIXED64;
