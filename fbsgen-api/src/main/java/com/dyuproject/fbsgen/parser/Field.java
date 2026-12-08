@@ -487,6 +487,20 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
             }
         }
         
+        public final boolean isUnsigned()
+        {
+            switch (pbType)
+            {
+                case FIXED32:
+                case FIXED64:
+                case UINT32:
+                case UINT64:        
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        
         public final boolean isBit64()
         {
             return 64 == bits;
