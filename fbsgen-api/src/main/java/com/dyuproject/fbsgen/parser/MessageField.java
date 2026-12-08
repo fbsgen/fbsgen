@@ -104,11 +104,16 @@ public class MessageField extends Field<Message>
         return buffer.toString();
     }
     
+    public boolean isRefSamePkg()
+    {
+        return owner.getProto() == message.getProto() || owner.getProto().getPackageName().equals(
+                message.getProto().getPackageName());
+    }
+    
     @Override
     public java.lang.String getFlatType()
     {
-        return owner.getProto() == message.getProto() || owner.getProto().getPackageName().equals(
-                message.getProto().getPackageName()) ? message.getCppRelativeName() : new StringBuilder()
+        return isRefSamePkg() ? message.getCppRelativeName() : new StringBuilder()
                         .append(message.getProto().getPackageName().replaceAll("\\.", "::"))
                         .append("::").append(message.getCppRelativeName()).toString();
     }

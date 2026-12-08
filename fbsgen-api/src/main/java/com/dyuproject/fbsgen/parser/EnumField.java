@@ -146,11 +146,16 @@ public final class EnumField extends Field<EnumGroup.Value>
         return buffer.toString();
     }
     
+    public boolean isRefSamePkg()
+    {
+        return owner.getProto() == enumGroup.getProto() || owner.getProto().getPackageName().equals(
+                enumGroup.getProto().getPackageName());
+    }
+    
     @Override
     public java.lang.String getFlatType()
     {
-        return owner.getProto() == enumGroup.getProto() || owner.getProto().getPackageName().equals(
-                enumGroup.getProto().getPackageName()) ? enumGroup.getCppRelativeName() : new StringBuilder()
+        return isRefSamePkg()? enumGroup.getCppRelativeName() : new StringBuilder()
                         .append(enumGroup.getProto().getPackageName().replaceAll("\\.", "::"))
                         .append("::").append(enumGroup.getCppRelativeName()).toString();
     }
