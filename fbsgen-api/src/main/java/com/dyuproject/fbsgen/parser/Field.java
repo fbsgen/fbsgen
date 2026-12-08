@@ -468,6 +468,22 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
             return isFloatingPointType();
         }
         
+        public final boolean isFixed()
+        {
+            switch (pbType)
+            {
+                case FLOAT:
+                case DOUBLE:
+                case FIXED32:
+                case FIXED64:
+                case SFIXED32:
+                case SFIXED64:        
+                    return true;
+                default:
+                    return false;
+            }
+        }
+        
         public final boolean isBit64()
         {
             return 64 == bits;
