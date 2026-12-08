@@ -26,6 +26,7 @@ import java.util.LinkedHashMap;
 public abstract class Field<T> extends AnnotationContainer implements Comparable<Field<?>>, HasOptions
 {
     static final boolean CHECK_INT_OPTION_SIGNED = Boolean.parseBoolean(System.getProperty("fbsgen.check_int_option_signed", "true"));
+    static final boolean CHECK_INT_OPTION_VARINT = Boolean.parseBoolean(System.getProperty("fbsgen.check_int_option_varint", "true"));
     
     public enum Modifier
     {
@@ -638,7 +639,7 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
         protected void resolvePbType()
         {
             if (!CHECK_INT_OPTION_SIGNED)
-                pbType = Boolean.TRUE.equals(getO().get("varint")) ? PbType.INT32 : PbType.SFIXED32;
+                pbType = !CHECK_INT_OPTION_VARINT || Boolean.TRUE.equals(getO().get("varint")) ? PbType.INT32 : PbType.SFIXED32;
             else if (Boolean.TRUE.equals(getO().get("varint")))
                 pbType = Boolean.TRUE.equals(getO().get("signed")) ? PbType.SINT32 : PbType.INT32;
             else
@@ -672,7 +673,7 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
         @Override
         protected void resolvePbType()
         {
-            pbType = Boolean.TRUE.equals(getO().get("varint")) ? 
+            pbType = !CHECK_INT_OPTION_VARINT || Boolean.TRUE.equals(getO().get("varint")) ? 
                     PbType.UINT32 : PbType.FIXED32;
         }
         
@@ -704,7 +705,7 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
         protected void resolvePbType()
         {
             if (!CHECK_INT_OPTION_SIGNED)
-                pbType = Boolean.TRUE.equals(getO().get("varint")) ? PbType.INT64 : PbType.SFIXED64;
+                pbType = !CHECK_INT_OPTION_VARINT || Boolean.TRUE.equals(getO().get("varint")) ? PbType.INT64 : PbType.SFIXED64;
             else if (Boolean.TRUE.equals(getO().get("varint")))
                 pbType = Boolean.TRUE.equals(getO().get("signed")) ? PbType.SINT64 : PbType.INT64;
             else
@@ -738,7 +739,7 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
         @Override
         protected void resolvePbType()
         {
-            pbType = Boolean.TRUE.equals(getO().get("varint")) ? 
+            pbType = !CHECK_INT_OPTION_VARINT || Boolean.TRUE.equals(getO().get("varint")) ? 
                     PbType.UINT64 : PbType.FIXED64;
         }
         
