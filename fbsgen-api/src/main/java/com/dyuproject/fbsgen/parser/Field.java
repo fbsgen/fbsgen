@@ -468,7 +468,7 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
             return isFloatingPointType();
         }
         
-        public final boolean isFixed()
+        public final boolean isFixedType()
         {
             switch (pbType)
             {
