@@ -468,6 +468,9 @@ public abstract class Field<T> extends AnnotationContainer implements Comparable
             return isFloatingPointType();
         }
         
+        /**
+         * Whether the bytes on the wire is fixed or not(variable int).
+         */
         public final boolean isFixedType()
         {
             switch (pbType)
