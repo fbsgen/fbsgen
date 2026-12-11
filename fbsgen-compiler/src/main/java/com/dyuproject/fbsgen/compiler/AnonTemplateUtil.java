@@ -52,9 +52,17 @@ public final class AnonTemplateUtil
     static final String SRC = "src/",
             MAIN_JAVA = "main/java/",
             TEST_JAVA = "test/java/",
-            START_INTERPOLATE = "{{";
+            BRACKET_INNER = System.getProperty("cli.interpolation.inner", ""),
+            BRACKET_OUTER = System.getProperty("cli.interpolation.outer", ""),
+            BRACKET_PREFIX = Boolean.getBoolean("cli.interpolation.regex_escaped") ? "\\" : "";
     
-    static Pattern PATTERN_INTERPOLATE = Pattern.compile("\\{\\{(.+?)\\}\\}");
+    static final boolean CUSTOM_BRACKETS = 2 == (BRACKET_OUTER.length() + BRACKET_INNER.length());
+    static final String START_INTERPOLATE = !CUSTOM_BRACKETS ? "{{" : BRACKET_OUTER + BRACKET_INNER;
+    
+    static Pattern PATTERN_INTERPOLATE = !CUSTOM_BRACKETS ?
+                Pattern.compile("\\{\\{(.+?)\\}\\}") : Pattern.compile(
+                BRACKET_PREFIX + BRACKET_OUTER + BRACKET_PREFIX + BRACKET_INNER + "(.+?)" +
+                BRACKET_PREFIX + BRACKET_INNER + BRACKET_PREFIX + BRACKET_OUTER);
     
     static final HashMap<String,Boolean> EXTENSIONS_TO_COPY = new HashMap<String,Boolean>();
     
@@ -73,6 +81,8 @@ public final class AnonTemplateUtil
         
         if (!COPY_EXT.isEmpty())
             putExt(COMMA.split(COPY_EXT));
+        
+        //System.out.println("START_INTERPOLATE: " + START_INTERPOLATE + " | inner: " + BRACKET_INNER + " | outer: " + BRACKET_OUTER);
     }
     
     /*interface Replacer
